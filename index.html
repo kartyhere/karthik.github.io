@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karthik portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio laid out like a ruled cash book. A register of six software projects opens the page, followed by project write-ups with screenshots, a skills table and contact links. Stone and brick colours with bold grotesque type, in light and dark.">
+<meta name="description" content="Karthik builds offline-first software: keyboard-driven Windows tools for accounts teams and Android apps for small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8371e'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a developer's portfolio read by recruiters and hiring managers
+   IDEA a ruled cash book / project register, the kind of ledger his tools keep
+   PICTURE the register itself: six projects as ruled ledger rows, then real screenshots
+   COLOUR stone ground, black ink, brick red accent, white panels; night #171513
+   TYPE Schibsted Grotesk 800 for titles, Schibsted Grotesk for text
+   LAYOUT name and pitch across the top, full-width register beneath; phone stacks rows as cards */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#f2efea);--soft:light-dark(#4d4943,#b9b3aa);--rule:light-dark(#111,#f2efea);--hair:light-dark(#cbc6be,#3a3530);--brick:light-dark(#c8371e,#ff6b4f);--brickbg:light-dark(#f6ddd6,#3a1d16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--brick)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+nav a{font-weight:600;font-size:15px;text-decoration:none;padding:8px 0}
+nav a.gh{background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:4px}
+nav a.gh:hover{background:var(--brick);color:#fff}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:clamp(24px,2.6vw,32px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--soft);margin:18px 0 0;max-width:34em}
+.lede b{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--rule)}
+.facts div{padding:12px 12px 4px 0}
+.facts b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--soft)}
+.fill{display:inline-block;border:2px dashed var(--brick);background:var(--brickbg);color:var(--ink);padding:2px 10px;border-radius:4px;font-size:.9em;font-weight:500}
+.role{margin-top:14px;font-size:clamp(20px,2.4vw,26px);font-weight:600}
+.ledger{background:var(--panel);border:2px solid var(--rule);box-shadow:8px 8px 0 var(--rule)}
+.ledger table{width:100%;border-collapse:collapse}
+.ledger caption{text-align:left;padding:14px 18px;font-weight:700;font-size:15px;border-bottom:2px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ledger caption span{color:var(--soft);font-weight:500}
+.ledger th{text-align:left;font-size:13.5px;font-weight:600;color:var(--soft);padding:10px 18px;border-bottom:1px solid var(--rule)}
+.ledger td{padding:14px 18px;border-bottom:1px solid var(--hair);vertical-align:top}
+.ledger tr:last-child td{border-bottom:0}
+.ledger td:first-child{border-right:1px solid var(--brick)}
+.ledger .pn{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.ledger .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.ledger td small{display:block;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border:1px solid var(--hair);border-radius:99px;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.pv{border-color:var(--brick);color:var(--brick)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:2px solid var(--rule);padding-bottom:14px;margin-bottom:8px}
+.sec-head p{margin:0;color:var(--soft);max-width:30em}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px 48px;padding-block:44px;border-bottom:1px solid var(--hair)}
+.proj:last-child{border-bottom:0}
+.proj.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.proj.flip .txt{order:2}
+.proj.solo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.meta{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px}
+.proj p{margin:12px 0}
+.proj ul{margin:12px 0;padding-left:1.1em}
+.proj li{margin:6px 0}
+.proj li::marker{color:var(--brick)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-weight:600}
+.shot{border:2px solid var(--rule);background:#111;box-shadow:6px 6px 0 var(--brick)}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gallery figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.gallery figcaption,.phones figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.gctl{display:flex;gap:8px;align-items:center;margin-top:4px}
+.gctl button{width:44px;height:44px;border:2px solid var(--rule);background:var(--panel);color:var(--ink);font:700 18px/1 inherit;border-radius:4px;cursor:pointer}
+.gctl button:hover{background:var(--ink);color:var(--bg)}
+.gctl span{font-size:14px;color:var(--soft);margin-left:6px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.phones figure{margin:0}
+.phones img{border:2px solid var(--rule);border-radius:18px;box-shadow:5px 5px 0 var(--brick)}
+.phones figure:nth-child(2){margin-top:32px}
+.card{background:var(--panel);border:2px solid var(--rule);padding:20px 22px}
+.card h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+.card .big{font-size:20px;font-weight:700;line-height:1.3}
+.cards{display:grid;gap:14px;align-content:start}
+.skills{width:100%;border-collapse:collapse;margin-top:8px}
+.skills th{text-align:left;width:13em;padding:16px 16px 16px 0;vertical-align:top;font-size:16px;font-weight:700;border-bottom:1px solid var(--hair)}
+.skills td{padding:14px 0;border-bottom:1px solid var(--hair)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;margin-top:20px}
+.two p{margin:0 0 14px}
+.slot{border:2px dashed var(--brick);background:var(--brickbg);padding:16px 18px;border-radius:4px;margin-bottom:12px}
+.slot b{display:block;margin-bottom:4px}
+.slot span{color:var(--soft);font-size:15px}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{font-size:clamp(34px,5vw,60px)}
+footer p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));max-width:36em;font-size:18px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+footer .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:2px solid var(--bg);border-radius:4px;font-weight:700;text-decoration:none}
+footer .btn.solid{background:var(--brick);border-color:var(--brick);color:#fff}
+footer .btn:hover{background:var(--bg);color:var(--ink)}
+footer .fill{color:var(--ink)}
+footer small{display:block;margin-top:36px;opacity:.7;font-size:14px}
+@media(max-width:900px){.hero,.proj,.proj.flip,.proj.solo,.two{grid-template-columns:minmax(0,1fr)}.proj.flip .txt{order:0}}
+@media(max-width:640px){
+ .ledger thead{display:none}
+ .ledger tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 16px;border-bottom:1px solid var(--hair)}
+ .ledger tr:last-child{border-bottom:0}
+ .ledger td{border:0!important;padding:2px 0}
+ .ledger td.st{grid-column:1/-1}
+ .ledger td.for{grid-column:1/-1}
+ .skills th{display:block;width:auto;border:0;padding-bottom:0}
+ .skills td{display:block}
+ .phones{gap:8px}.phones figure:nth-child(2){margin-top:16px}
+ .facts b{font-size:28px}
+ nav .wrap{gap:4px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top">Karthik</a>
+  <a href="#work">Work</a>
+  <a href="#skills">Skills</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a class="gh" href="https://github.com/kartyhere">GitHub</a>
+ </div>
+</nav>
+
+<header class="band" id="top">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Karthik</h1>
+    <div class="role"><span class="fill">To fill in: your job title, for example Software Developer</span></div>
+    <p class="lede">I build <b>offline-first software for the people who run the back office</b>: keyboard-driven Windows tools for accounts teams, and Android apps for small businesses and families. Local databases, encrypted data, audit trails, and reports in Excel and PDF.</p>
+   </div>
+   <div class="facts" aria-label="At a glance">
+    <div><b>6</b><span>apps built</span></div>
+    <div><b>2</b><span>platforms: Windows and Android</span></div>
+    <div><b>144</b><span>automated tests in Cash Desk alone</span></div>
+   </div>
+  </div>
+
+  <div class="ledger" role="region" aria-label="Project register">
+   <table>
+    <caption>Project register <span>Newest work first in each group</span></caption>
+    <thead><tr><th>Project</th><th>What it does</th><th>Stack</th><th style="text-align:right">Version</th></tr></thead>
+    <tbody id="reg"></tbody>
+   </table>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="work" style="padding-top:12px">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2>Selected work</h2>
+   <p>Screenshots use invented sample data. Private repositories are described here; their code is not public.</p>
+  </div>
+
+  <article class="proj" id="boh">
+   <div class="txt">
+    <h3>Business Operations Hub</h3>
+    <div class="meta"><span class="tag">Electron</span><span class="tag">JavaScript</span><span class="tag">SQLite (sql.js)</span><span class="tag">Python</span><span class="tag pv">Private repo</span></div>
+    <p>A Windows desktop suite for the accounts office of a multi-branch vehicle dealership group. One sign-in opens a hub of eleven projects, each with its own local SQLite file, and nothing is sent to a server.</p>
+    <ul>
+     <li>Imports Tally, dealer-system and bank exports from Excel and CSV, validates them and reports exactly what was imported, skipped or duplicated.</li>
+     <li>Ages receivables against each party's credit days, matches bank payments to vouchers by party and amount, and reconciles branch purchases month by month.</li>
+     <li>Sends anything uncertain to a review queue instead of guessing, and ends every project in a usable report: on screen, Excel, PDF or a table to paste into mail.</li>
+     <li>One shared design language and a full keyboard model across every project.</li>
+    </ul>
+   </div>
+   <div class="cards">
+    <div class="card"><h4>Modules</h4><div class="big">Receivables · Payables · Invoice clearing · Branch accounting · Payments and bank matching · Gross profit review · Stock · Paint reconciliation</div></div>
+    <div class="card"><h4>Scale</h4><div class="big">Eleven projects in one app, version 1.0.215</div></div>
+    <div class="card"><h4>Principle</h4><div class="big">Re-importing the same file never double counts: every row is recognised by a key.</div></div>
+   </div>
+  </article>
+
+  <article class="proj flip" id="cashdesk">
+   <div class="txt">
+    <h3>Cash Desk</h3>
+    <div class="meta"><span class="tag">Electron</span><span class="tag">sql.js</span><span class="tag">AES-256-GCM</span><span class="tag">ExcelJS</span><span class="tag">jsPDF</span><span class="tag">GitHub Actions</span></div>
+    <p>A portable Windows app for a head-office cashier. It keeps the cash drawer note by note, pays approved vouchers with a suggested breakup, reconciles with Tally and closes the day with a physical count.</p>
+    <ul>
+     <li>Audit rules built into the database: nothing is deleted, edits are kept as versions, and closed months refuse changes.</li>
+     <li>A hash-chained audit log, so a line changed outside the app is detected.</li>
+     <li>Admin, cashier and read-only auditor roles, enforced in the main process.</li>
+     <li>Data sealed with AES-256-GCM; nine reports as PDF or Excel; 144 automated tests and a CI build of the .exe on every push.</li>
+    </ul>
+    <div class="links"><a href="https://github.com/kartyhere/CashierTool">Code on GitHub</a></div>
+   </div>
+   <div>
+    <div class="gallery" id="gal" tabindex="0" aria-label="Cash Desk screenshots"></div>
+    <div class="gctl"><button type="button" id="gprev" aria-label="Previous screenshot">‹</button><button type="button" id="gnext" aria-label="Next screenshot">›</button><span id="gcount"></span></div>
+   </div>
+  </article>
+
+  <article class="proj solo" id="gymdb">
+   <div class="txt">
+    <h3>GymDB</h3>
+    <div class="meta"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">WorkManager</span><span class="tag">Supabase</span><span class="tag pv">Private repo</span></div>
+    <p>An offline-first gym management app for Android. All data lives on the phone; optional two-way sync through Supabase shows the same data on a second phone.</p>
+    <ul>
+     <li>Members, plans, time-limited offers, freezes, part payments and dues, staff, expenses and inventory.</li>
+     <li>QR member cards and a QR scanner for check-in; PDF receipts and reminders shared on WhatsApp.</li>
+     <li>One-tap cloud setup that creates the Supabase project, tables and login for the gym owner.</li>
+     <li>PIN and fingerprint lock, full backup and restore, and an APK rebuilt on every push.</li>
+    </ul>
+   </div>
+   <div class="phones" id="phones"></div>
+  </article>
+
+  <article class="proj" id="medentry">
+   <div class="txt">
+    <h3>Medicine Entry</h3>
+    <div class="meta"><span class="tag">Electron</span><span class="tag">Capacitor</span><span class="tag">Supabase</span><span class="tag">Nodemailer</span><span class="tag pv">Private repo</span></div>
+    <p>A Windows and Android app that keeps a household's medicine stock and builds the order list by itself.</p>
+    <ul>
+     <li>Doses come off the stock when their time passes; the order list fills when a medicine will run out within its reorder point.</li>
+     <li>Order quantities rounded up to whole packs, prescriptions with photos added to the order PDF, and the list emailed from the user's own account.</li>
+     <li>Shared backup format between desktop and phone, with optional sync so several family phones see the same data.</li>
+    </ul>
+   </div>
+   <div class="cards">
+    <div class="card"><h4>Platforms</h4><div class="big">Windows desktop and Android, one data format</div></div>
+    <div class="card"><h4>Design</h4><div class="big">Command palette, keyboard shortcuts for every screen, and undo on every stock change.</div></div>
+   </div>
+  </article>
+
+  <article class="proj flip" id="csd">
+   <div class="txt">
+    <h3>CSD Receipt</h3>
+    <div class="meta"><span class="tag">Electron</span><span class="tag">Node.js</span><span class="tag">GitHub Actions</span></div>
+    <p>A one-window Windows utility, split out of Business Operations Hub, that prints order details onto a pre-printed form in an exact position.</p>
+    <ul>
+     <li>Layout measured against the original Word document: every character within 0.4 pt.</li>
+     <li>Before each print it renders the page to PDF in memory and checks the embedded fonts, refusing to print with the wrong font.</li>
+     <li>A privacy scan in CI fails the build if a tax or ID number ever lands in the code.</li>
+    </ul>
+    <div class="links"><a href="https://github.com/kartyhere/CSD-Receipt">Code on GitHub</a></div>
+   </div>
+   <div class="cards">
+    <div class="card"><h4>Precision</h4><div class="big">±0.4 pt print accuracy, checked by measuring a printed PDF</div></div>
+    <div class="card"><h4>Footprint</h4><div class="big">About 45 KB of app code; blocks every web request.</div></div>
+   </div>
+  </article>
+
+  <article class="proj" id="lifeos">
+   <div class="txt">
+    <h3>Life OS <span class="tag" style="vertical-align:middle">In progress</span></h3>
+    <div class="meta"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">Drift</span><span class="tag">GoRouter</span><span class="tag pv">Private repo</span></div>
+    <p>An offline-first routine, habit and discipline app for Android. Version 0.1 has a dashboard with a daily completion ring, a weekly schedule with recurrence rules, exact-alarm reminders with spoken prompts, a habit tracker with streaks and weekly analytics.</p>
+    <p>A new design system for it, Daybreak, is being built now: bundled type, light and dark themes and a set of shared widgets.</p>
+   </div>
+   <div class="cards">
+    <div class="card"><h4>Data model</h4><div class="big">Relational SQLite schema with immutable completion history and a sync queue ready for cloud sync.</div></div>
+    <div class="card"><h4>Next</h4><div class="big">Optional cloud sync, then an assistant that suggests routine changes only with the user's confirmation.</div></div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="skills" style="background:var(--panel);border-block:2px solid var(--rule)">
+ <div class="wrap">
+  <div class="sec-head"><h2>Skills</h2><p>Taken from the projects above.</p></div>
+  <table class="skills"><tbody id="sk"></tbody></table>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap">
+  <div class="sec-head"><h2>About</h2></div>
+  <div class="two">
+   <div>
+    <p>I like software that works the way an office already works. Most of what I build starts from a real spreadsheet or a real routine, runs without internet, keeps its data on the user's own machine, and can be driven entirely from the keyboard.</p>
+    <p>I care about the parts users never see: audit trails that cannot be quietly changed, imports that never double count, tests that run on every push, and screenshots that never show real customer data.</p>
+   </div>
+   <div>
+    <div class="slot"><b>Experience</b><span>To fill in: role, organisation and dates.</span></div>
+    <div class="slot"><b>Education</b><span>To fill in: degree, institution and year.</span></div>
+    <div class="slot"><b>CV</b><span>To fill in: link to your CV PDF.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <h2>Let's talk</h2>
+  <p>Open to developer roles and freelance work on business tools, desktop apps and Android.</p>
+  <div class="row">
+   <a class="btn solid" href="https://github.com/kartyhere">github.com/kartyhere</a>
+   <span class="fill">To fill in: email address</span>
+   <span class="fill">To fill in: LinkedIn link</span>
+  </div>
+  <small>Built as a static page for GitHub Pages. Screenshots show sample data only.</small>
+ </div>
+</footer>
+
+<script>
+{
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const reg=[
+  {id:'boh',n:'Business Operations Hub',f:'Accounts back-office suite for a multi-branch dealership group',p:'Windows',s:['Electron','SQLite'],v:'1.0.215',pv:1},
+  {id:'cashdesk',n:'Cash Desk',f:'Cash drawer, vouchers, Tally check and day close for a cashier',p:'Windows',s:['Electron','AES-256'],v:'0.21.2'},
+  {id:'gymdb',n:'GymDB',f:'Gym members, plans, dues and QR check-in',p:'Android',s:['Kotlin','Compose'],v:'1.5.2',pv:1},
+  {id:'medentry',n:'Medicine Entry',f:'Medicine stock that builds its own order list',p:'Windows and Android',s:['Electron','Capacitor'],v:'2.2.0',pv:1},
+  {id:'csd',n:'CSD Receipt',f:'Point-exact printing onto a pre-printed form',p:'Windows',s:['Electron'],v:'1.0.6'},
+  {id:'lifeos',n:'Life OS',f:'Routines, habits and reminders, offline',p:'Android',s:['Flutter','Drift'],v:'0.1'}
+ ];
+ document.getElementById('reg').innerHTML=reg.map(r=>`<tr><td><a class="pn" href="#${esc(r.id)}">${esc(r.n)}</a><small>${esc(r.p)}</small></td><td class="for">${esc(r.f)}</td><td class="st">${r.s.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${r.pv?'<span class="tag pv">Private</span>':''}</td><td class="v">v${esc(r.v)}</td></tr>`).join('');
+
+ const shots=[
+  ['cashdesk-gateway-dark','Home screen: every task one letter away'],
+  ['cashdesk-voucher-payout-dark','Paying a voucher with a running balance per person'],
+  ['cashdesk-dayclose-dark','Day close: physical count against the books and Tally'],
+  ['cashdesk-reports-dark','Nine reports, each as PDF or Excel'],
+  ['cashdesk-audit-versions','Voucher versions compared side by side'],
+  ['cashdesk-service-payment-dark','Monthly service payments matched to bank UTRs']
+ ];
+ const gal=document.getElementById('gal');
+ gal.innerHTML=shots.map(([f,c],i)=>`<figure><img class="shot" src="assets/${f}.webp" width="1280" height="800" loading="${i?'lazy':'eager'}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+ let gi=0;const gc=document.getElementById('gcount');
+ const go=i=>{gi=(i+shots.length)%shots.length;gal.scrollTo({left:gal.children[gi].offsetLeft-gal.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gc.textContent=`${gi+1} of ${shots.length}`};
+ document.getElementById('gprev').addEventListener('click',()=>go(gi-1));
+ document.getElementById('gnext').addEventListener('click',()=>go(gi+1));
+ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(gi-1)}});
+ let st;gal.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{gi=Math.round(gal.scrollLeft/gal.clientWidth);gc.textContent=`${gi+1} of ${shots.length}`},80)});
+ gc.textContent=`1 of ${shots.length}`;
+
+ const ph=[['gymdb-01_dashboard','Home: income and quick actions'],['gymdb-04_checkin','QR check-in'],['gymdb-16_member_card','Shareable member card']];
+ document.getElementById('phones').innerHTML=ph.map(([f,c])=>`<figure><img src="assets/${f}.webp" width="540" height="1200" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+
+ const sk=[
+  ['Languages','JavaScript, Kotlin, Dart, SQL (including PL/pgSQL), HTML and CSS, Python for build scripts'],
+  ['Desktop','Electron apps packaged as portable Windows .exe files with electron-builder; keyboard-first interfaces'],
+  ['Mobile','Jetpack Compose with Material 3, Flutter with Riverpod and GoRouter, Capacitor'],
+  ['Data','SQLite through sql.js, Room and Drift; Supabase and Postgres for optional cloud sync; Excel and CSV import'],
+  ['Security','Encryption at rest (AES-256-GCM, Windows safeStorage), role-based access, hash-chained audit logs, content security policies'],
+  ['Reporting','PDF (jsPDF, pdf.js) and Excel (ExcelJS, SheetJS) exports, print layouts measured to the point'],
+  ['Quality','Node test runner, Playwright end-to-end runs of the real app, GitHub Actions builds and releases on every push']
+ ];
+ document.getElementById('sk').innerHTML=sk.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
